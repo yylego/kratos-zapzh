@@ -59,12 +59,12 @@ func (T *T日志配置) With模块位置键名(v模块位置键名 string) *T日
 type T匝普日志 zapkratos.ZapKratos
 
 // New匝普日志 creates instance with given Zap logging engine and custom configuration
-// Returns new instance capable of providing multiple types of Kratos logging interfaces
-// Initializes own state and prepares to create log.Logger and log.Helper on demand
+// Returns new instance capable of building *slog.Logger values on demand for Kratos v3
+// Initializes own state and prepares to build the stdlib slog values on demand
 //
 // New匝普日志 使用给定的匝普日志引擎和自定义配置创建实例
-// 返回能够提供多种类型奎沱日志接口的新实例
-// 初始化内部状态并准备按需创建 log.Logger 和 log.Helper
+// 返回能够为 Kratos v3 按需构造 *slog.Logger 的新实例
+// 初始化内部状态并准备按需构造标准库 slog 实例
 func New匝普日志(zap *zaplog.Zap, options *T日志配置) *T匝普日志 {
 	return (*T匝普日志)(zapkratos.NewZapKratos(zap, (*zapkratos.Options)(options)))
 }

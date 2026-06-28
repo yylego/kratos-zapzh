@@ -12,9 +12,11 @@ Zap logging integration with Kratos microservice framework using Chinese functio
 ---
 
 <!-- TEMPLATE (EN) BEGIN: LANGUAGE NAVIGATION -->
+
 ## CHINESE README
 
 [中文说明](README.zh.md)
+
 <!-- TEMPLATE (EN) END: LANGUAGE NAVIGATION -->
 
 ## Main Features
@@ -49,12 +51,12 @@ func main() {
         zapzhkratos.New日志配置(),
     )
 
-    // Get Kratos log.Logger
+    // Get a *slog.Logger
     logger := v匝普日志.Get奎沱日志("my-app")
 
-    // Get Kratos log.Helper (主簿)
-    slog := v匝普日志.Get奎沱主簿("my-module")
-    slog.Info("app started")
+    // Get the same logger via the 主簿 alias
+    applog := v匝普日志.Get奎沱主簿("my-module")
+    applog.Info("app started")
 
     // Get module-aware Zap
     zapLog := v匝普日志.Sub模块匝普()
@@ -70,10 +72,11 @@ See [zapzhkratos-demos](https://github.com/yylego/kratos-zapzh-demos) to view co
 - **[demo2kratos](https://github.com/yylego/kratos-zapzh-demos/tree/main/demo2kratos)** - Advanced usage with Wire DI
 
 The demos show:
+
 - Integration in main.go and Wire setup
 - Usage across biz/service/data tiers
 - HTTP and gRPC setup with zapzhkratos
-- Log Helper usage in business logic
+- logger usage in business logic
 
 ## API Reference
 
@@ -99,7 +102,8 @@ zk := zapzhkratos.New匝普日志(zaplog.LOGGER, cfg)
 ### Methods
 
 #### Get奎沱日志 / New奎沱日志
-Creates `log.Logger` with given caption:
+
+Builds a `*slog.Logger` with given caption:
 
 ```go
 logger := zk.Get奎沱日志("my-service")
@@ -108,22 +112,24 @@ logger = zk.New奎沱日志("my-service")
 ```
 
 #### Get奎沱主簿 / New奎沱主簿
-Creates `log.Helper` ("主簿" means chief clerk):
+
+Builds a `*slog.Logger` ("主簿" means chief clerk), a stylish alias of Get奎沱日志:
 
 ```go
-slog := zk.Get奎沱主簿("module-name")
-slog.Info("message")
-slog.Infow("key", "value")
+applog := zk.Get奎沱主簿("module-name")
+applog.Info("message", "key", "value")
 ```
 
 #### Get奎沱秘书 / New奎沱秘书
-Creates `log.Helper` ("秘书" means secretary, alternative name):
+
+Builds a `*slog.Logger` ("秘书" means secretary, alternative name):
 
 ```go
-slog := zk.Get奎沱秘书("module-name")
+applog := zk.Get奎沱秘书("module-name")
 ```
 
 #### Get基本匝普
+
 Returns underlying Zap instance:
 
 ```go
@@ -132,6 +138,7 @@ zap.LOG.Info("message")
 ```
 
 #### Sub模块匝普
+
 Creates child Zap with module context:
 
 ```go
@@ -147,8 +154,8 @@ zapLog := zk.Sub模块匝普()
   - `kratos` - Kratos framework
 
 - **日志** - Logger interface
-- **主簿** - log.Helper (chief clerk)
-- **秘书** - log.Helper (secretary, alternative)
+- **主簿** - \*slog.Logger alias (chief clerk)
+- **秘书** - \*slog.Logger alias (secretary, alternative)
 - **模块** - Module
 - **配置** - Configuration
 
@@ -156,7 +163,7 @@ zapLog := zk.Sub模块匝普()
 
 This package uses Chinese function names, making it intuitive to Chinese developers while maintaining the same core functions as `zapkratos`.
 
-The naming "主簿" (chief clerk) was chosen as `log.Helper` is difficult to translate - "侍者" (attendant), "史官" (historian), "助理" (assistant) didn't fit the context. "秘书" is also provided as an alternative.
+The naming "主簿" (chief clerk) gives the access method a vivid name - "侍者" (attendant), "史官" (historian), "助理" (assistant) make a poor fit. "秘书" is also provided as an alternative.
 
 **Note**: This is a test package with Chinese names. If you don't like this approach, use [zapkratos](https://github.com/yylego/kratos-zap) instead.
 
@@ -166,23 +173,25 @@ Chinese function names bring semantic precision and self-documentation abilities
 
 ## Dependencies
 
-- `github.com/go-kratos/kratos/v2` - Kratos microservice framework
-- `github.com/yylego/kratos-zap` - Core zapkratos package
+- `github.com/yylego/kratos-zap` - Core zapkratos bridge (Zap to slog, targets Kratos v3)
 - `github.com/yylego/zaplog` - Zap management package
 
 ## Related Projects
 
 **Frameworks:**
+
 - [Kratos](https://github.com/go-kratos/kratos) - Go microservice framework
 - [Zap](https://github.com/uber-go/zap) - Uber's structured logging
 
 **zapkratos Ecosystem:**
+
 - [zapkratos](https://github.com/yylego/kratos-zap) - Core integration package
 - [zapkratos-demos](https://github.com/yylego/kratos-zap-demos) - Demo projects
   - [demo1kratos](https://github.com/yylego/kratos-zap-demos/tree/main/demo1kratos) - Basic integration
   - [demo2kratos](https://github.com/yylego/kratos-zap-demos/tree/main/demo2kratos) - Advanced usage
 
 **zapzhkratos Ecosystem (Chinese):**
+
 - [zapzhkratos](https://github.com/yylego/kratos-zapzh) - This project
 - [zapzhkratos-demos](https://github.com/yylego/kratos-zapzh-demos) - Chinese version demos
   - [demo1kratos](https://github.com/yylego/kratos-zapzh-demos/tree/main/demo1kratos) - 基础集成

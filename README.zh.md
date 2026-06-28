@@ -12,9 +12,11 @@
 ---
 
 <!-- TEMPLATE (ZH) BEGIN: LANGUAGE NAVIGATION -->
+
 ## 英文文档
 
 [ENGLISH README](README.md)
+
 <!-- TEMPLATE (ZH) END: LANGUAGE NAVIGATION -->
 
 ## 核心特性
@@ -49,12 +51,12 @@ func main() {
         zapzhkratos.New日志配置(),
     )
 
-    // 获取 Kratos log.Logger
+    // 获取一个 *slog.Logger
     logger := v匝普日志.Get奎沱日志("my-app")
 
-    // 获取 Kratos log.Helper（主簿）
-    slog := v匝普日志.Get奎沱主簿("my-module")
-    slog.Info("app started")
+    // 用 主簿 雅称获取同样的 logger
+    applog := v匝普日志.Get奎沱主簿("my-module")
+    applog.Info("app started")
 
     // 获取带模块信息的 Zap
     zapLog := v匝普日志.Sub模块匝普()
@@ -70,10 +72,11 @@ func main() {
 - **[demo2kratos](https://github.com/yylego/kratos-zapzh-demos/tree/main/demo2kratos)** - Wire 依赖注入高级用法
 
 演示项目展示：
+
 - main.go 和 Wire 配置中的集成方式
 - biz/service/data 各层的使用方法
 - HTTP 和 gRPC 服务中的 zapzhkratos 配置
-- Log Helper 在业务逻辑中的使用
+- 日志器在业务逻辑中的使用
 
 ## API 参考
 
@@ -99,7 +102,8 @@ zk := zapzhkratos.New匝普日志(zaplog.LOGGER, cfg)
 ### 方法
 
 #### Get奎沱日志 / New奎沱日志
-创建带说明的 `log.Logger`：
+
+构造带说明的 `*slog.Logger`：
 
 ```go
 logger := zk.Get奎沱日志("my-service")
@@ -108,22 +112,24 @@ logger = zk.New奎沱日志("my-service")
 ```
 
 #### Get奎沱主簿 / New奎沱主簿
-创建 `log.Helper`（"主簿" 意为主管文书）：
+
+构造 `*slog.Logger`（"主簿" 意为主管文书），是 Get奎沱日志 的雅称别名：
 
 ```go
-slog := zk.Get奎沱主簿("module-name")
-slog.Info("message")
-slog.Infow("key", "value")
+applog := zk.Get奎沱主簿("module-name")
+applog.Info("message", "key", "value")
 ```
 
 #### Get奎沱秘书 / New奎沱秘书
-创建 `log.Helper`（"秘书" 为备选名称）：
+
+构造 `*slog.Logger`（"秘书" 为备选名称）：
 
 ```go
-slog := zk.Get奎沱秘书("module-name")
+applog := zk.Get奎沱秘书("module-name")
 ```
 
 #### Get基本匝普
+
 返回底层 Zap 实例：
 
 ```go
@@ -132,6 +138,7 @@ zap.LOG.Info("message")
 ```
 
 #### Sub模块匝普
+
 创建带模块上下文的子 Zap：
 
 ```go
@@ -147,8 +154,8 @@ zapLog := zk.Sub模块匝普()
   - `kratos` - Kratos 框架
 
 - **日志** - Logger 接口
-- **主簿** - log.Helper（主管文书）
-- **秘书** - log.Helper（秘书，备选）
+- **主簿** - \*slog.Logger 别名（主管文书）
+- **秘书** - \*slog.Logger 别名（秘书，备选）
 - **模块** - Module
 - **配置** - Configuration
 
@@ -156,7 +163,7 @@ zapLog := zk.Sub模块匝普()
 
 本包使用中文函数名，让中文开发者使用更直观，同时保持与 `zapkratos` 相同的核心功能。
 
-命名"主簿"（主管文书）的原因是 `log.Helper` 很难翻译 - "侍者"、"史官"、"助理"等备选方案都不太合适。"秘书"也作为备选选项提供。
+命名"主簿"（主管文书）是给日志器访问方法起个生动的雅称 - "侍者"、"史官"、"助理"等备选方案都不太合适。"秘书"也作为备选选项提供。
 
 **注意**: 这是一个使用中文命名的测试包。如果不喜欢这种方式，请使用 [zapkratos](https://github.com/yylego/kratos-zap)。
 
@@ -166,23 +173,25 @@ zapLog := zk.Sub模块匝普()
 
 ## 依赖项
 
-- `github.com/go-kratos/kratos/v2` - Kratos 微服务框架
-- `github.com/yylego/kratos-zap` - 核心 zapkratos 包
+- `github.com/yylego/kratos-zap` - 核心 zapkratos 桥接（Zap 转 slog，面向 Kratos v3）
 - `github.com/yylego/zaplog` - Zap 管理包
 
 ## 关联项目
 
 **框架：**
+
 - [Kratos](https://github.com/go-kratos/kratos) - Go 微服务框架
 - [Zap](https://github.com/uber-go/zap) - Uber 的结构化日志
 
 **zapkratos 生态：**
+
 - [zapkratos](https://github.com/yylego/kratos-zap) - 核心集成包
 - [zapkratos-demos](https://github.com/yylego/kratos-zap-demos) - 演示项目
   - [demo1kratos](https://github.com/yylego/kratos-zap-demos/tree/main/demo1kratos) - 基础集成
   - [demo2kratos](https://github.com/yylego/kratos-zap-demos/tree/main/demo2kratos) - 高级用法
 
 **zapzhkratos 生态（中文版）：**
+
 - [zapzhkratos](https://github.com/yylego/kratos-zapzh) - 本项目
 - [zapzhkratos-demos](https://github.com/yylego/kratos-zapzh-demos) - 中文版演示项目
   - [demo1kratos](https://github.com/yylego/kratos-zapzh-demos/tree/main/demo1kratos) - 基础集成
