@@ -1,9 +1,13 @@
+<!-- TEMPLATE (ZH) BEGIN: BADGES -->
+
 [![GitHub Workflow Status (branch)](https://img.shields.io/github/actions/workflow/status/yylego/kratos-zapzh/release.yml?branch=main&label=BUILD)](https://github.com/yylego/kratos-zapzh/actions/workflows/release.yml?query=branch%3Amain)
 [![GoDoc](https://pkg.go.dev/badge/github.com/yylego/kratos-zapzh)](https://pkg.go.dev/github.com/yylego/kratos-zapzh)
 [![Coverage Status](https://img.shields.io/coveralls/github/yylego/kratos-zapzh/main.svg)](https://coveralls.io/github/yylego/kratos-zapzh?branch=main)
-[![Supported Go Versions](https://img.shields.io/badge/Go-1.25+-lightgrey.svg)](https://go.dev/)
+[![Supported Go Versions](https://img.shields.io/badge/Go-1.25%2B-lightgrey.svg)](https://go.dev/)
 [![GitHub Release](https://img.shields.io/github/release/yylego/kratos-zapzh.svg)](https://github.com/yylego/kratos-zapzh/releases)
 [![Go Report Card](https://goreportcard.com/badge/github.com/yylego/kratos-zapzh)](https://goreportcard.com/report/github.com/yylego/kratos-zapzh)
+
+<!-- TEMPLATE (ZH) CLOSE: BADGES -->
 
 # kratos-zapzh
 
@@ -17,7 +21,7 @@
 
 [ENGLISH README](README.md)
 
-<!-- TEMPLATE (ZH) END: LANGUAGE NAVIGATION -->
+<!-- TEMPLATE (ZH) CLOSE: LANGUAGE NAVIGATION -->
 
 ## 核心特性
 
@@ -66,10 +70,10 @@ func main() {
 
 ## 完整示例
 
-查看 [zapzhkratos-demos](https://github.com/yylego/kratos-zapzh-demos) 了解在实际 Kratos 项目中的完整集成：
+查看 [kratos-examples/zapzh](https://github.com/kratos-examples/zapzh) 了解在实际 Kratos 项目中的完整集成：
 
-- **[demo1kratos](https://github.com/yylego/kratos-zapzh-demos/tree/main/demo1kratos)** - HTTP 和 gRPC 基础集成
-- **[demo2kratos](https://github.com/yylego/kratos-zapzh-demos/tree/main/demo2kratos)** - Wire 依赖注入高级用法
+- **[demo1kratos](https://github.com/kratos-examples/zapzh/tree/main/demo1kratos)** - HTTP 和 gRPC 基础集成
+- **[demo2kratos](https://github.com/kratos-examples/zapzh/tree/main/demo2kratos)** - Wire 依赖注入高级用法
 
 演示项目展示：
 
@@ -186,19 +190,19 @@ zapLog := zk.Sub模块匝普()
 **zapkratos 生态：**
 
 - [zapkratos](https://github.com/yylego/kratos-zap) - 核心集成包
-- [zapkratos-demos](https://github.com/yylego/kratos-zap-demos) - 演示项目
-  - [demo1kratos](https://github.com/yylego/kratos-zap-demos/tree/main/demo1kratos) - 基础集成
-  - [demo2kratos](https://github.com/yylego/kratos-zap-demos/tree/main/demo2kratos) - 高级用法
+- [kratos-examples/zap](https://github.com/kratos-examples/zap) - 演示项目
+  - [demo1kratos](https://github.com/kratos-examples/zap/tree/main/demo1kratos) - 基础集成
+  - [demo2kratos](https://github.com/kratos-examples/zap/tree/main/demo2kratos) - 高级用法
 
 **zapzhkratos 生态（中文版）：**
 
 - [zapzhkratos](https://github.com/yylego/kratos-zapzh) - 本项目
-- [zapzhkratos-demos](https://github.com/yylego/kratos-zapzh-demos) - 中文版演示项目
-  - [demo1kratos](https://github.com/yylego/kratos-zapzh-demos/tree/main/demo1kratos) - 基础集成
-  - [demo2kratos](https://github.com/yylego/kratos-zapzh-demos/tree/main/demo2kratos) - 高级用法
+- [kratos-examples/zapzh](https://github.com/kratos-examples/zapzh) - 中文版演示项目
+  - [demo1kratos](https://github.com/kratos-examples/zapzh/tree/main/demo1kratos) - 基础集成
+  - [demo2kratos](https://github.com/kratos-examples/zapzh/tree/main/demo2kratos) - 高级用法
 
 <!-- TEMPLATE (ZH) BEGIN: STANDARD PROJECT FOOTER -->
-<!-- VERSION 2025-11-20 04:26:32.402216 +0000 UTC -->
+<!-- VERSION 2025-11-25 03:52:28.131064 +0000 UTC -->
 
 ## 📄 许可证类型
 
@@ -212,9 +216,9 @@ MIT 许可证 - 详见 [LICENSE](LICENSE)。
 
 - 🐛 **问题报告？** 在 GitHub 上提交问题并附上重现步骤
 - 💡 **新颖思路？** 创建 issue 讨论
-- 📖 **文档疑惑？** 报告问题，帮助我们改进文档
+- 📖 **文档疑惑？** 报告问题，帮助我们完善文档
 - 🚀 **需要功能？** 分享使用场景，帮助理解需求
-- ⚡ **性能瓶颈？** 报告慢操作，帮助我们优化性能
+- ⚡ **性能瓶颈？** 报告慢操作，协助解决性能问题
 - 🔧 **配置困扰？** 询问复杂设置的相关问题
 - 📢 **关注进展？** 关注仓库以获取新版本和功能
 - 🌟 **成功案例？** 分享这个包如何改善工作流程
@@ -232,7 +236,7 @@ MIT 许可证 - 详见 [LICENSE](LICENSE)。
 4. **分支**：创建功能分支（`git checkout -b feature/xxx`）
 5. **编码**：实现您的更改并编写全面的测试
 6. **测试**：（Golang 项目）确保测试通过（`go test ./...`）并遵循 Go 代码风格约定
-7. **文档**：为面向用户的更改更新文档，并使用有意义的提交消息
+7. **文档**：面向用户的更改需要更新文档
 8. **暂存**：暂存更改（`git add .`）
 9. **提交**：提交更改（`git commit -m "Add feature xxx"`）确保向后兼容的代码
 10. **推送**：推送到分支（`git push origin feature/xxx`）
@@ -244,7 +248,7 @@ MIT 许可证 - 详见 [LICENSE](LICENSE)。
 
 ## 🌟 项目支持
 
-非常欢迎通过提交 Merge Request 和报告问题来为此项目做出贡献。
+非常欢迎通过提交 Merge Request 和报告问题来贡献此项目。
 
 **项目支持：**
 
@@ -255,10 +259,4 @@ MIT 许可证 - 详见 [LICENSE](LICENSE)。
 
 **祝你用这个包编程愉快！** 🎉🎉🎉
 
-<!-- TEMPLATE (ZH) END: STANDARD PROJECT FOOTER -->
-
----
-
-## GitHub 标星点赞
-
-[![标星点赞](https://starchart.cc/yylego/kratos-zapzh.svg?variant=adaptive)](https://starchart.cc/yylego/kratos-zapzh)
+<!-- TEMPLATE (ZH) CLOSE: STANDARD PROJECT FOOTER -->

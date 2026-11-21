@@ -78,7 +78,7 @@ func New匝普日志(zap *zaplog.Zap, options *T日志配置) *T匝普日志 {
 // 在必要时允许直接使用匝普的完整 API 表面
 func (A *T匝普日志) Get基本匝普() *zaplog.Zap {
 	p := (*zapkratos.ZapKratos)(A)
-	return p.GetZap()
+	return p.Zap()
 }
 
 // Sub模块匝普 creates child Zap instance with automatic module information injection
