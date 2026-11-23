@@ -145,6 +145,8 @@ zap.LOG.Info("message")
 
 创建带模块上下文的子 Zap：
 
+默认的 `模块位置` 字段记录调用 `Sub模块匝普()` 的代码文件名。中文包装通过 `SubZapSkip(1)` 跳过自身帧，使用 `-trimpath` 编译时同样适用。
+
 ```go
 zapLog := zk.Sub模块匝普()
 // 自动添加文件名模块字段

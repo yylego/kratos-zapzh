@@ -84,13 +84,13 @@ func (A *T匝普日志) Get基本匝普() *zaplog.Zap {
 // Sub模块匝普 creates child Zap instance with automatic module information injection
 // Auto adds module field containing source file basename obtained from calling context
 // Returns new Zap with enriched context that includes module identification data
-// Uses runpath package to smart extract calling file information at runtime
+// Skips this wrapping frame via SubZapSkip to get the calling file name at runtime
 //
 // Sub模块匝普 创建带自动模块信息注入的子匝普实例
 // 自动添加包含从调用上下文获取的源文件基本名的模块字段
 // 返回包含丰富上下文的新匝普实例，其中包括模块识别数据
-// 使用 runpath 包在运行时智能提取调用文件信息
+// 通过 SubZapSkip 跳过此包装层，在运行时取得调用方文件名
 func (A *T匝普日志) Sub模块匝普() *zaplog.Zap {
 	p := (*zapkratos.ZapKratos)(A)
-	return p.SubZap()
+	return p.SubZapSkip(1)
 }

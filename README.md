@@ -145,6 +145,8 @@ zap.LOG.Info("message")
 
 Creates child Zap with module context:
 
+The default `模块位置` field records the file name of the code calling `Sub模块匝普()`. The Chinese wrapping method calls `SubZapSkip(1)` to skip its own frame, so it works in builds with `-trimpath` too.
+
 ```go
 zapLog := zk.Sub模块匝普()
 // Auto adds module field with filename
